@@ -342,6 +342,78 @@
       </div>
     </div>
   </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
 
+    const container = document.querySelector(".creative-v2-widget__products");
+
+    function formatRupiah(number) {
+        return "Rp" + Number(number).toLocaleString("id-ID");
+    }
+
+    function shuffleArray(array) {
+        const arr = [...array];
+
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+
+        return arr;
+    }
+
+    fetch("products.json") // Basecamp: %%FILE:JSON1%%
+        .then(res => res.json())
+        .then(products => {
+
+            const randomized = shuffleArray(products);
+
+            container.innerHTML = "";
+
+            randomized.forEach(product => {
+
+                container.insertAdjacentHTML("beforeend", `
+                    <div class="creative-v2-widget__card">
+
+                        <div class="creative-v2-widget__badge">
+                            ${product.discount}%
+                        </div>
+
+                        <div class="creative-v2-widget__image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+
+                        <div class="creative-v2-widget__content">
+
+                            <p class="creative-v2-widget__product-title">
+                                ${product.name}
+                            </p>
+
+                            <p class="creative-v2-widget__old-price">
+                                ${formatRupiah(product.price_original)}
+                            </p>
+
+                            <p class="creative-v2-widget__price">
+                                ${formatRupiah(product.price)}
+                            </p>
+
+                            <button
+                                class="creative-v2-widget__button"
+                                onclick="window.open('${product.shortlink}','_blank')">
+                                Beli
+                            </button>
+
+                        </div>
+
+                    </div>
+                `);
+
+            });
+
+        });
+
+});
+  </script>
 </body>
 </html>

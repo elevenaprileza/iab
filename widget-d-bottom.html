@@ -634,9 +634,11 @@
   <script>
 
     document.addEventListener("DOMContentLoaded", () => {
-    const widget = document.querySelector(".creative-v2-widget");
 
-    if (!widget) return;
+    const widget = document.querySelector(".creative-v2-widget");
+    const wrapper = document.querySelector(".swiper-wrapper");
+
+    if (!widget || !wrapper) return;
 
     let slidesPerView = 3;
     let showNavigation = true;
@@ -656,7 +658,7 @@
         showNavigation = false;
     }
 
-    new Swiper(".mySwiper", {
+    const swiper = new Swiper(".mySwiper", {
         slidesPerView,
         spaceBetween: 10,
         navigation: showNavigation
@@ -668,10 +670,90 @@
     });
 
     if (!showNavigation) {
-        document.querySelectorAll(
-            ".swiper-button-next, .swiper-button-prev"
-        ).forEach(btn => btn.style.display = "none");
+        document.querySelectorAll(".swiper-button-next,.swiper-button-prev")
+            .forEach(btn => btn.style.display = "none");
     }
+
+    function formatRupiah(number) {
+        return "Rp" + Number(number).toLocaleString("id-ID");
+    }
+
+    function shuffleArray(array) {
+        const arr = [...array];
+
+        for (let i = arr.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+
+        return arr;
+    }
+
+    fetch("products.json")
+        .then(res => res.json())
+        .then(products => {
+
+            const randomized = shuffleArray(products);
+
+            wrapper.innerHTML = "";
+
+            randomized.forEach(product => {
+
+                wrapper.insertAdjacentHTML("beforeend", `
+
+                <div class="swiper-slide creative-v2-widget__slide">
+
+                    <div class="creative-v2-widget__card">
+
+                        <div class="creative-v2-widget__badge">
+                            ${product.discount}%
+                        </div>
+
+                        <div class="creative-v2-widget__image">
+                            <img
+                                src="${product.image}"
+                                alt="${product.name}">
+                        </div>
+
+                        <div class="creative-v2-widget__content">
+
+                            <p class="creative-v2-widget__product-title">
+                                ${product.name}
+                            </p>
+
+                            <p class="creative-v2-widget__old-price">
+                                ${formatRupiah(product.price_original)}
+                            </p>
+
+                            <p class="creative-v2-widget__price">
+                                ${formatRupiah(product.price)}
+                            </p>
+
+                            <button
+                                class="creative-v2-widget__button"
+                                onclick="window.open('%%CLICK_URL_ESC%%${product.shortlink}','_blank')">
+                                Beli
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                `);
+
+            });
+
+            swiper.update();
+
+        })
+        .catch(err => {
+            console.error("JSON Error :", err);
+        });
+
 });
   </script>
 

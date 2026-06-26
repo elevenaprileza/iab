@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Powerstay Transferproof Matte Foundation",
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600",
+    "discount": 35,
+    "price_original": 102500,
+    "price": 67000,
+    "shortlink": "https://contoh.com/foundation"
+  },
+  {
+    "name": "Cushion Matte Full Cover Waterproof",
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600",
+    "discount": 20,
+    "price_original": 89000,
+    "price": 59000,
+    "shortlink": "https://contoh.com/cushion"
+  },
+  {
+    "name": "Lip Cream Waterproof Long Lasting",
+    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600",
+    "discount": 40,
+    "price_original": 75000,
+    "price": 55000,
+    "shortlink": "https://contoh.com/lipcream"
+  },
+  {
+    "name": "Eyeliner Super Black Waterproof",
+    "image": "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600",
+    "discount": 15,
+    "price_original": 55000,
+    "price": 33000,
+    "shortlink": "https://contoh.com/eyeliner"
+  },
+  {
+    "name": "Mascara Waterproof",
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600",
+    "discount": 25,
+    "price_original": 99000,
+    "price": 74000,
+    "shortlink": "https://contoh.com/mascara"
+  },
+  {
+    "name": "Brightening Serum",
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600",
+    "discount": 30,
+    "price_original": 150000,
+    "price": 105000,
+    "shortlink": "https://contoh.com/serum"
+  }
+]
